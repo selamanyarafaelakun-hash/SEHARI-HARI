@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cek Kondisi | Kesehatan Siswa</title>
+    <link rel="stylesheet" href="SEHARI HARI CSS.css">
+</head>
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <a class="brand" href="#" data-home>
+            <span class="brand-mark">♥</span>
+            <span><strong>Cek Kondisi</strong><small>Kesehatan Siswa</small></span>
+        </a>
+
+        <nav class="nav">
+            <button class="nav-link active" data-view="home">⌂ Beranda</button>
+            <button class="nav-link" data-view="profile">♙ Data Diri</button>
+            <button class="nav-link" data-view="check">♥ Cek Kesehatan</button>
+            <button class="nav-link" data-view="history">◷ Riwayat</button>
+            <button class="nav-link" data-view="about">ⓘ Tentang</button>
+        </nav>
+
+        <div class="side-note">
+            <div class="pulse">〰 ♥ 〰</div>
+            “Sehat hari ini,<br>untuk masa depan lebih baik.”
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <span class="crumb" id="breadcrumb">Dashboard / Beranda</span>
+            <div class="profile">
+                <button class="btn secondary" id="themeBtn">☼ / ☾</button>
+                <span class="avatar">♙</span>
+                <span id="profileName">Pengguna</span>
+            </div>
+        </header>
+
+        <!-- HALAMAN BERANDA -->
+        <section class="view active" id="view-home" data-title="Beranda">
+            <div class="content">
+
+                <section class="hero">
+                    <h1>Selamat datang, <span id="helloName">teman</span>!</h1>
+                    <p>Pantau kebiasaan sehatmu dengan cara yang sederhana dan mudah.</p>
+                </section>
+
+                <div class="grid two">
+
+                    <section class="card">
+                        <div class="card-head">
+                            <div>
+                                <h2>Data Diri</h2>
+                                <p class="hint">Informasi dasar pengguna</p>
+                            </div>
+                            <span class="stat-icon">♙</span>
+                        </div>
+
+                        <div class="stat">
+                            <div>
+                                <strong id="homeAge">Belum diisi</strong>
+                                <small>Umur</small>
+                            </div>
+                            <div class="stat-second">
+                                <strong id="homeCity">Belum diisi</strong>
+                                <small>Kota / alamat</small>
+                            </div>
+                        </div>
+
+                        <button class="btn" data-go="profile">Lengkapi Data Diri</button>
+                    </section>
+
+                    <section class="card">
+                        <div class="card-head">
+                            <div>
+                                <h2>Pemeriksaan Harian</h2>
+                                <p class="hint">Catat kebiasaan sehatmu</p>
+                            </div>
+                            <span class="stat-icon">♥</span>
+                        </div>
+
+                        <p class="muted">
+                            Catat asupan air, durasi tidur, aktivitas,
+                            dan keluhan yang dirasakan.
+                        </p>
+
+                        <button class="btn green" data-go="check">
+                            Mulai Pemeriksaan
+                        </button>
+                    </section>
+
+                </div>
+
+                <section class="card home-latest">
+                    <div class="card-head">
+                        <div>
+                            <h2>Catatan Terakhir</h2>
+                            <p class="hint">Ringkasan pemeriksaan terakhir</p>
+                        </div>
+                        <button class="btn secondary" data-go="history">
+                            Lihat Riwayat
+                        </button>
+                    </div>
+
+                    <div id="latestCheck" class="empty">
+                        Belum ada catatan pemeriksaan.
+                    </div>
+                </section>
+
+                <div class="notice">
+                    Website ini membantu mencatat kebiasaan dan keluhan.
+                    Hasilnya bukan diagnosis medis.
+                </div>
+
+            </div>
+        </section>
+
+        <!-- HALAMAN DATA DIRI -->
+        <section class="view" id="view-profile" data-title="Data Diri">
+            <div class="content">
+
+                <h1 class="page-title">Data Diri</h1>
+                <p class="page-sub">Masukkan informasi dasar pengguna.</p>
+
+                <section class="card form-card">
+                    <h2>Informasi Pengguna</h2>
+                    <p class="hint">Data disimpan di browser perangkat ini.</p>
+
+                    <form id="profileForm">
+
+                        <div class="field">
+                            <label>Nama Lengkap</label>
+                            <input type="text" name="name"
+                                placeholder="Masukkan nama" maxlength="70" required>
+                        </div>
+
+                        <div class="field">
+                            <label>Kota / Alamat Singkat</label>
+                            <input type="text" name="city"
+                                placeholder="Contoh: Tuban" maxlength="80">
+                        </div>
+
+                        <div class="field">
+                            <label>Umur</label>
+                            <input type="number" name="age"
+                                min="5" max="100"
+                                placeholder="Umur dalam tahun" required>
+                        </div>
+
+                        <button class="btn" type="submit">Simpan Data</button>
+
+                        <p id="saveMessage" class="status"></p>
+
+                    </form>
+                </section>
+            </div>
+        </section>
+
+        <!-- HALAMAN CEK KESEHATAN -->
+        <section class="view" id="view-check" data-title="Cek Kesehatan">
+            <div class="content">
+
+                <h1 class="page-title">Cek Kesehatan Harian</h1>
+                <p class="page-sub">
+                    Hai, <strong id="checkWho">Pengguna</strong>.
+                    Isi sesuai keadaanmu hari ini.
+                </p>
+
+                <div class="grid check-grid">
+
+                    <!-- KAMERA -->
+                    <section class="card camera-card">
+
+                        <div class="card-head">
+                            <div>
+                                <h2>Kamera</h2>
+                                <p class="hint">Pratinjau kamera langsung</p>
+                            </div>
+
+                            <span class="camera-status" id="cameraStatus">
+                                Kamera mati
+                            </span>
+                        </div>
+
+                        <div class="camera-box">
+
+                            <video id="cameraVideo"
+                                autoplay playsinline muted hidden>
+                            </video>
+
+                            <div id="cameraPlaceholder" class="camera-placeholder">
+                                <div class="camera-symbol">▣</div>
+                                <strong>Kamera belum aktif</strong>
+                                <p>Tekan Aktifkan Kamera untuk menampilkan video.</p>
+                            </div>
+
+                        </div>
+
+                        <div class="btn-row camera-actions">
+                            <button class="btn" id="startCamera" type="button">
+                                Aktifkan Kamera
+                            </button>
+
+                            <button class="btn danger" id="stopCamera"
+                                type="button" disabled>
+                                Matikan Kamera
+                            </button>
+                        </div>
+
+                        <div class="notice">
+                            Kamera hanya menampilkan video.
+                            Kamera tidak dapat memastikan dehidrasi
+                            atau penyakit dari wajah.
+                        </div>
+
+                    </section>
+
+                    <!-- FORM KESEHATAN -->
+                    <section class="card">
+
+                        <h2>Catatan Kebiasaan</h2>
+                        <p class="hint">Masukkan data yang kamu ketahui.</p>
+
+                        <form id="checkForm">
+
+                            <div class="field">
+                                <label>Air putih yang diminum hari ini</label>
+
+                                <select id="water" name="water" required>
+                                    <option value="">Pilih jumlah liter</option>
+                                    <option value="Kurang dari 0,5">Kurang dari 0,5 liter</option>
+                                    <option value="0,5">0,5 liter</option>
+                                    <option value="1">1 liter</option>
+                                    <option value="1,5">1,5 liter</option>
+                                    <option value="2">2 liter</option>
+                                    <option value="Lebih dari 2">Lebih dari 2 liter</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label>Lama tidur tadi malam</label>
+
+                                <select id="sleep" name="sleep" required>
+                                    <option value="">Pilih durasi</option>
+                                    <option>Kurang dari 5 jam</option>
+                                    <option>5–6 jam</option>
+                                    <option>7–8 jam</option>
+                                    <option>Lebih dari 8 jam</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label>Aktivitas hari ini</label>
+
+                                <select id="activity" name="activity" required>
+                                    <option value="">Pilih aktivitas</option>
+                                    <option>Ringan</option>
+                                    <option>Sedang</option>
+                                    <option>Aktif / banyak bergerak</option>
+                                </select>
+                            </div>
+
+                            <fieldset class="symptom-field">
+                                <legend>Keluhan yang dirasakan</legend>
+
+                                <label class="check-option">
+                                    <input type="checkbox" name="symptoms" value="Tidak ada keluhan">
+                                    Tidak ada keluhan
+                                </label>
+
+                                <label class="check-option">
+                                    <input type="checkbox" name="symptoms" value="Merasa haus">
+                                    Merasa haus
+                                </label>
+
+                                <label class="check-option">
+                                    <input type="checkbox" name="symptoms" value="Mulut terasa kering">
+                                    Mulut terasa kering
+                                </label>
+
+                                <label class="check-option">
+                                    <input type="checkbox" name="symptoms" value="Pusing">
+                                    Pusing
+                                </label>
+
+                                <label class="check-option">
+                                    <input type="checkbox" name="symptoms" value="Lemas">
+                                    Lemas
+                                </label>
+
+                                <label class="check-option">
+                                    <input type="checkbox" name="symptoms" value="Demam">
+                                    Demam
+                                </label>
+
+                                <label class="check-option">
+                                    <input type="checkbox" name="symptoms" value="Mual">
+                                    Mual
+                                </label>
+                            </fieldset>
+
+                            <button class="btn green full" type="submit">
+                                Simpan & Lihat Ringkasan
+                            </button>
+
+                            <p id="checkMessage" class="status"></p>
+
+                        </form>
+                    </section>
+
+                </div>
+
+                <!-- HASIL PEMERIKSAAN -->
+                <section class="card result-card"
+                    id="screeningResult" hidden>
+
+                    <h2>Ringkasan Pemeriksaan Mandiri</h2>
+
+                    <p id="screeningText"></p>
+
+                    <p class="hint">
+                        Ringkasan ini berdasarkan jawaban yang kamu masukkan,
+                        bukan hasil pemindaian kamera atau diagnosis.
+                    </p>
+
+                </section>
+
+            </div>
+        </section>
+
+        <!-- HALAMAN RIWAYAT -->
+        <section class="view" id="view-history" data-title="Riwayat">
+            <div class="content">
+
+                <h1 class="page-title">Riwayat Catatan</h1>
+                <p class="page-sub">Daftar catatan yang pernah kamu simpan.</p>
+
+                <section class="card">
+
+                    <div class="card-head">
+                        <div>
+                            <h2>Riwayat Harian</h2>
+                            <p class="hint">Catatan tersimpan di browser.</p>
+                        </div>
+
+                        <button class="btn danger" id="clearHistory">
+                            Hapus Riwayat
+                        </button>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Air Putih</th>
+                                    <th>Tidur</th>
+                                    <th>Aktivitas</th>
+                                    <th>Keluhan</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="historyRows">
+                                <tr>
+                                    <td colspan="5">Belum ada riwayat.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </section>
+            </div>
+        </section>
+
+        <!-- HALAMAN TENTANG -->
+        <section class="view" id="view-about" data-title="Tentang">
+            <div class="content">
+
+                <h1 class="page-title">Tentang Website</h1>
+                <p class="page-sub">Kenali fungsi website Cek Kondisi.</p>
+
+                <section class="card form-card">
+
+                    <h2>Cek Kondisi – Kesehatan Siswa</h2>
+
+                    <p class="muted">
+                        Website ini dibuat sebagai media pencatatan
+                        kebiasaan harian dan keluhan yang dirasakan pengguna.
+                    </p>
+
+                    <h3>Fitur yang tersedia</h3>
+
+                    <ul class="muted">
+                        <li>Data diri pengguna.</li>
+                        <li>Pencatatan asupan air dalam liter.</li>
+                        <li>Pencatatan durasi tidur dan aktivitas.</li>
+                        <li>Catatan keluhan yang dirasakan.</li>
+                        <li>Riwayat catatan harian.</li>
+                        <li>Pratinjau kamera.</li>
+                    </ul>
+
+                    <h3>Catatan kesehatan</h3>
+
+                    <p class="muted">
+                        Kamera tidak dapat mendiagnosis penyakit atau dehidrasi.
+                        Jika merasa sangat tidak sehat, sampaikan kepada
+                        orang tua/wali dan mintalah bantuan tenaga kesehatan.
+                    </p>
+
+                    <button class="btn" data-go="home">
+                        Kembali ke Beranda
+                    </button>
+
+                </section>
+            </div>
+        </section>
+
+        <footer class="footer">
+            © 2026 Cek Kondisi Kesehatan Siswa
+        </footer>
+
+    </main>
+</div>
+
+<script src="SEHARI HARI JS.js"></script>
+</body>
+</html>
